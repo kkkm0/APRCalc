@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>APRCalc 年化计算器 – 年化收益率换算 · APR Calculator</title>
+<meta name="description" content="免费、开源、隐私优先的年化收益计算器。输入任意两个条件，自动换算日、周、月、季、年收益，支持反推年化率与本金。Free APR calculator with two-way linked inputs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="APRCalc 年化计算器">
+<meta property="og:description" content="一个页面、一张收益表、任意两个条件，全部结果自动联动。">
+<meta property="og:image" content="icon.svg">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('aprcalc')||'{}').theme;if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><svg width="24" height="24" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="currentColor"/><path d="M14 44 L28 30 L36 38 L51 20" stroke="var(--bg)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>APRCalc</b></div>
+  <div class="tools"><button id="lang" type="button"></button><button id="theme" type="button" aria-label="Theme"></button></div>
+</header>
+<section class="top">
+  <p class="sub" data-i="sub"></p>
+  <h1 data-i="slogan"></h1>
+  <div class="inputs">
+    <label><span><i data-i="principal"></i> · <select id="cur"><option>USDT</option><option>USD</option><option>CNY</option><option>EUR</option><option>GBP</option></select></span><input id="P" inputmode="decimal" autocomplete="off" placeholder="10000"></label>
+    <label><span><i data-i="rate"></i> · %</span><input id="R" inputmode="decimal" autocomplete="off" placeholder="5"></label>
+    <div class="hero"><span><i data-i="annual"></i> · <u class="cu"></u></span><strong id="hero" class="num">—</strong><small id="total"></small></div>
+  </div>
+</section>
+<section>
+  <table>
+    <thead><tr><th data-i="period"></th><th data-i="amount"></th><th data-i="prate"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="bar">
+    <button id="clear" type="button" data-i="clear"></button>
+    <button id="copy" type="button" data-i="copy"></button>
+    <span class="dec"><i data-i="dec"></i> <select id="dec"><option>2</option><option>4</option><option>6</option><option>8</option></select></span>
+  </div>
+</section>
+<footer>
+  <p><b>APRCalc</b> · <span data-i="tag"></span> · <a href="https://github.com/your-name/aprcalc" target="_blank" rel="noopener">GitHub</a></p>
+  <p data-i="rules"></p>
+  <p data-i="disc"></p>
+</footer>
+</div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
